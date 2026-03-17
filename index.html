@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruit Onboarding Deck — Updated</title>
+<style>
+:root{
+  --bg:#f3f7fc;
+  --paper:#ffffff;
+  --paper-2:#f8fbff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#d9e7f7;
+  --accent:#1f6fff;
+  --accent-soft:#eaf2ff;
+  --gold:#3b82f6;
+  --gold-soft:#eaf2ff;
+  --danger:#0ea5e9;
+  --shadow:0 24px 60px rgba(15, 23, 42, 0.10), 0 8px 20px rgba(31, 111, 255, 0.08);
+  --radius:26px;
+  --radius-sm:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--ink);
+  background:radial-gradient(circle at top left, rgba(59,130,246,.12), transparent 32%),radial-gradient(circle at bottom right, rgba(14,165,233,.09), transparent 30%),linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+  overflow:hidden;
+}
+.slide-shell{padding:20px;height:100%}
+.slide{
+  width:min(94vw, calc(94vh * 16 / 9));
+  aspect-ratio:16/9;
+  margin:auto;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:32px;
+  box-shadow:var(--shadow);
+  display:none;
+  overflow:hidden;
+  position:relative;
+}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 24%);pointer-events:none}
+.slide-inner{padding:34px 38px 28px;height:100%;display:flex;flex-direction:column;position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:16px}
+.title-block{max-width:78%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow.gold{background:var(--gold-soft);color:#8d6511}
+.slide h1,.slide h2,.slide h3,.slide p{margin:0}
+.slide-title{font-size:32px;line-height:1.04;letter-spacing:-.03em;margin-top:12px}
+.slide-subtitle{font-size:15px;line-height:1.45;color:var(--muted);margin-top:8px}
+.page-chip{padding:10px 14px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--muted)}
+.content{flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px}
+.footer-note{font-size:12px;color:var(--muted);font-weight:700}
+.brand{font-size:12px;color:#94a3b8;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch;height:100%}
+.hero-copy,.hero-side,.tracker-card,.tracker-breakdown,.card,.action-bar,.summary-card{border:1px solid var(--line);border-radius:28px;background:#ffffff}
+.hero-copy{padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-title{font-size:56px;line-height:.93;letter-spacing:-.05em;margin:18px 0 12px}
+.hero-copy p{font-size:18px;line-height:1.55;color:#64748b;max-width:620px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-tags span,.meta-pill{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);font-size:13px;font-weight:700;color:#334155}
+.hero-side{padding:26px;display:grid;grid-template-rows:auto 1fr auto;gap:18px;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.stat strong{display:block;font-size:30px;letter-spacing:-.04em}
+.stat span{color:var(--muted);font-size:13px;font-weight:700}
+.note-panel{padding:16px 18px;border-radius:20px;background:var(--accent-soft);color:#1f6fff;font-size:15px;line-height:1.5}
+.agenda-grid{display:grid;gap:16px;height:100%}
+.agenda-grid.two-col{grid-template-columns:.9fr 1.1fr}
+.agenda-grid.three-col{grid-template-columns:repeat(3,1fr)}
+.agenda-grid.single{grid-template-columns:1fr}
+.agenda-grid.setup{grid-template-columns:repeat(3,1fr);align-content:start}
+.card{padding:16px;display:flex;flex-direction:column;min-height:0;box-shadow:0 14px 34px rgba(15,23,42,.06)}
+.card.compact{padding:14px}
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.card h3{font-size:22px;letter-spacing:-.03em;line-height:1.08}
+.card.compact h3{font-size:20px}
+.count{padding:7px 10px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.task-list{display:grid;gap:8px;min-height:0}
+.task-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:10px 12px;border-radius:14px;background:#f8fbff;border:1px solid #d9e7f7;cursor:pointer;user-select:none}
+.card.compact .task-row{padding:8px 10px;gap:10px}
+.task-text{font-size:14px;line-height:1.35;color:#302d26}
+.card.compact .task-text{font-size:13px;line-height:1.28}
+.task-row:hover{background:#eef5ff}
+.task-row input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;outline:none;
+  width:22px;height:22px;border-radius:6px;border:2px solid #cfe0fb;background:white;cursor:pointer;position:relative;flex:none;margin-top:1px;
+}
+.task-row input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+.task-row input[type="checkbox"]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:11px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg)}
+.action-bar{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;background:var(--paper-2)}
+.action-bar p{font-size:13px;color:var(--muted);font-weight:700}
+.button-row{display:flex;gap:10px;flex-wrap:wrap}
+button.session-action{border:none;background:var(--accent);color:#fff;padding:10px 14px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.04em;cursor:pointer}
+button.session-action.alt{background:#3b82f6}
+.tracker-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:18px;height:100%}
+.tracker-card{padding:22px;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);display:flex;flex-direction:column;justify-content:space-between}
+.tracker-ring{
+  width:210px;height:210px;border-radius:50%;margin:16px auto;
+  background:conic-gradient(var(--accent) calc(var(--pct)*1%), #dbeafe 0);
+  display:grid;place-items:center;position:relative;
+}
+.tracker-ring::after{content:"";position:absolute;inset:18px;border-radius:50%;background:#ffffff;border:1px solid var(--line)}
+.tracker-ring > div{position:relative;z-index:1;text-align:center}
+.tracker-ring strong{display:block;font-size:44px;letter-spacing:-.05em}
+.tracker-ring span{font-size:13px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.tracker-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.summary-card{padding:14px 16px}
+.summary-card strong{display:block;font-size:26px;letter-spacing:-.04em}
+.summary-card span{font-size:13px;color:var(--muted);font-weight:700}
+.tracker-breakdown{padding:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-content:start}
+.breakdown-item{padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.breakdown-item h4{margin:0 0 8px;font-size:18px;letter-spacing:-.03em}
+.breakdown-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.percent-pill{padding:7px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px}
+.progress{height:12px;border-radius:999px;background:#ecf3fd;border:1px solid #dbeafe;overflow:hidden}
+.progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0%}
+.breakdown-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--muted);font-size:13px;font-weight:700}
+.setup-hero{margin-top:8px;margin-bottom:12px;font-size:13px;color:#64748b;font-weight:700}
+.controls{position:fixed;right:22px;bottom:18px;display:flex;gap:10px;z-index:20}
+.nav-btn{width:48px;height:48px;border:none;border-radius:16px;background:#ffffff;box-shadow:0 12px 24px rgba(15,23,42,.08);cursor:pointer;font-size:20px;color:var(--ink);border:1px solid var(--line)}
+.nav-counter{min-width:88px;height:48px;display:grid;place-items:center;border-radius:16px;background:#ffffff;border:1px solid var(--line);font-weight:800;color:#334155;box-shadow:0 12px 24px rgba(15,23,42,.08)}
+.helper{position:fixed;left:22px;bottom:18px;padding:11px 14px;border-radius:16px;background:rgba(255,253,249,.92);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:700;z-index:20}
+.progress-track{position:fixed;left:0;top:0;width:100%;height:4px;background:rgba(255,255,255,.5);z-index:30}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#1f6fff,#60a5fa);transition:width .2s ease}
+.print-note{font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}
+@media (max-width:1200px){
+  .slide-title{font-size:28px}
+  .hero-title{font-size:48px}
+  .card h3{font-size:20px}
+  .task-text{font-size:13px}
+}
+@media print{
+  body{overflow:visible;background:white}
+  .slide-shell{padding:0}
+  .slide{display:block !important;width:100%;aspect-ratio:16/9;margin:0 0 10mm 0;box-shadow:none;break-after:page}
+  .controls,.helper,.progress-track{display:none !important}
+}
+
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(59,130,246,.08), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,.0), rgba(31,111,255,.02));
+  pointer-events:none;
+}
+.eyebrow.gold{background:var(--blue-soft, #eaf2ff);color:var(--blue-2, #3b82f6)}
+.note-panel{background:#eef5ff;color:#1f6fff}
+.task-row input[type="checkbox"]:checked{background:#1f6fff;border-color:#1f6fff}
+
+/* --- widget-safe compact mode override --- */
+body{
+  background:#f5f9ff !important;
+}
+.slide-shell{
+  padding:8px !important;
+}
+.slide{
+  width:min(88vw, calc(88vh * 16 / 9), 980px) !important;
+  border-radius:18px !important;
+  box-shadow:none !important;
+}
+.slide::before{
+  background:none !important;
+}
+.slide-inner{
+  width:84% !important;
+  height:125% !important;
+  margin:0 auto !important;
+  padding:18px 20px 16px !important;
+  transform:scale(.78) !important;
+  transform-origin:top center !important;
+}
+.topbar{gap:14px !important;margin-bottom:8px !important;}
+.title-block{max-width:76% !important;}
+.eyebrow{font-size:10px !important;padding:5px 9px !important;}
+.slide-title{font-size:22px !important;margin-top:8px !important;}
+.slide-subtitle{font-size:11px !important;margin-top:4px !important;}
+.page-chip{font-size:10px !important;padding:6px 9px !important;}
+.footer{margin-top:8px !important;}
+.footer-note,.brand,.print-note{font-size:10px !important;}
+
+.hero,.tracker-layout,.agenda-grid.two-col,.agenda-grid.three-col,.agenda-grid.setup{
+  gap:10px !important;
+}
+.hero-copy,.hero-side,.tracker-card,.tracker-breakdown,.card,.action-bar,.summary-card{
+  border-radius:16px !important;
+}
+.hero-copy,.hero-side,.tracker-card,.tracker-breakdown,.card,.action-bar,.summary-card,
+.stat,.note-panel,.breakdown-item,.task-row{
+  box-shadow:none !important;
+}
+.hero-copy{padding:16px !important;}
+.hero-side{padding:15px !important;gap:10px !important;}
+.hero-title{font-size:34px !important;margin:10px 0 8px !important;}
+.hero-copy p{font-size:12px !important;line-height:1.4 !important;}
+.hero-tags{gap:6px !important;margin-top:10px !important;}
+.hero-tags span,.meta-pill{font-size:10px !important;padding:6px 8px !important;}
+
+.stat-grid{gap:8px !important;}
+.stat{padding:10px !important;border-radius:12px !important;}
+.stat strong{font-size:20px !important;}
+.stat span{font-size:10px !important;}
+.note-panel{padding:10px 12px !important;font-size:11px !important;border-radius:12px !important;}
+
+.agenda-grid{gap:10px !important;}
+.card{padding:10px !important;min-height:0 !important;}
+.card.compact{padding:9px !important;}
+.card-header{margin-bottom:6px !important;gap:8px !important;}
+.card h3,.card.compact h3{font-size:15px !important;line-height:1.1 !important;}
+.count{font-size:9px !important;padding:5px 7px !important;}
+.task-list{gap:5px !important;}
+.task-row{padding:6px 8px !important;gap:8px !important;border-radius:10px !important;}
+.card.compact .task-row{padding:6px 8px !important;gap:8px !important;}
+.task-text,.card.compact .task-text{font-size:10.5px !important;line-height:1.22 !important;}
+.task-row input[type="checkbox"]{
+  width:15px !important;
+  height:15px !important;
+  border-radius:4px !important;
+  border-width:1.5px !important;
+}
+.task-row input[type="checkbox"]:checked::after{
+  left:4px !important;
+  top:1px !important;
+  width:3px !important;
+  height:7px !important;
+}
+
+.action-bar{padding:8px 10px !important;gap:8px !important;margin-top:8px !important;}
+.action-bar p{font-size:10px !important;}
+.button-row{gap:6px !important;}
+button.session-action{font-size:9px !important;padding:6px 9px !important;}
+
+.tracker-card{padding:14px !important;}
+.tracker-ring{
+  width:130px !important;
+  height:130px !important;
+  margin:8px auto !important;
+}
+.tracker-ring::after{inset:12px !important;}
+.tracker-ring strong{font-size:28px !important;}
+.tracker-ring span{font-size:9px !important;}
+.tracker-stats{gap:8px !important;}
+.summary-card{padding:9px 10px !important;}
+.summary-card strong{font-size:17px !important;}
+.summary-card span{font-size:10px !important;}
+.tracker-breakdown{
+  padding:12px !important;
+  gap:8px !important;
+}
+.breakdown-item{
+  padding:10px !important;
+  border-radius:12px !important;
+}
+.breakdown-item h4{font-size:12px !important;margin:0 0 5px !important;}
+.breakdown-top{margin-bottom:6px !important;gap:8px !important;}
+.percent-pill{font-size:9px !important;padding:5px 7px !important;}
+.progress{height:7px !important;}
+.breakdown-meta{font-size:10px !important;margin-top:5px !important;}
+.setup-hero{font-size:10px !important;margin:4px 0 8px !important;}
+
+.controls{
+  right:10px !important;
+  bottom:10px !important;
+  gap:6px !important;
+}
+.nav-btn,.nav-counter{
+  height:36px !important;
+  min-width:auto !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+.nav-btn{
+  width:36px !important;
+  font-size:16px !important;
+}
+.nav-counter{
+  min-width:70px !important;
+  font-size:11px !important;
+}
+.helper{
+  left:10px !important;
+  bottom:10px !important;
+  padding:7px 9px !important;
+  font-size:10px !important;
+  border-radius:10px !important;
+}
+
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-fill" id="topProgress"></div></div>
+<div class="slide-shell" id="slideShell"></div>
+<div class="helper">Interactive HTML: checkbox history is saved automatically in your browser.</div>
+<div class="controls">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="nav-counter" id="navCounter">1 / 1</div>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">›</button>
+</div>
+<script>
+const sessions = [{"id": "session1", "label": "Session 1", "title": "First Training Session", "subtitle": "Everything covered in Session 1, grouped the way you shared.", "groups": [{"title": "Profile Settings", "items": ["Profile Setup (Email id, Phone Number, Currency, Language, Notifications)", "Email Setup", "Email Signature", "Calendar Setup", "Gmeet/Teams Setup"], "item_ids": ["session1-g1-i1", "session1-g1-i2", "session1-g1-i3", "session1-g1-i4", "session1-g1-i5"]}, {"title": "Dashboard", "items": ["Download Chrome Extension", "Set Chrome Extension on Browser"], "item_ids": ["session1-g2-i1", "session1-g2-i2"]}, {"title": "Candidates", "items": ["Adding candidates (LinkedIn, manually, parser, import XLS or CSV)", "Adding candidate to hotlist and retrieving hotlist", "Profile update request link", "Sending emails using email templates, bulk emailing", "Editing candidate", "Candidate Summary", "Setting up candidate profiles (16 fields)", "Notes / Tasks / Call logs / Meetings / Candidate files", "Call notes while talking to candidates - AI call transcripts", "Assigning candidate to a job", "Marking candidate as unavailable", "Generating candidate summary", "Advanced Search (Filter + Boolean + Radius)", "Bulk Actions", "Pitch candidate (if relevant)"], "item_ids": ["session1-g3-i1", "session1-g3-i2", "session1-g3-i3", "session1-g3-i4", "session1-g3-i5", "session1-g3-i6", "session1-g3-i7", "session1-g3-i8", "session1-g3-i9", "session1-g3-i10", "session1-g3-i11", "session1-g3-i12", "session1-g3-i13", "session1-g3-i14", "session1-g3-i15"]}]}, {"id": "session2", "label": "Session 2", "title": "Second Training Session", "subtitle": "CRM and jobs coverage for the second session.", "groups": [{"title": "Company", "items": ["Adding companies (LinkedIn, manually, import XLS/CSV)", "Setting up company profiles (16 fields)", "Advanced Search (Boolean + Filter)", "Linking companies to contacts/hiring managers", "Parent/Child companies (linking subsidiaries to parent company)"], "item_ids": ["session2-g1-i1", "session2-g1-i2", "session2-g1-i3", "session2-g1-i4", "session2-g1-i5"]}, {"title": "Contacts", "items": ["Adding contacts (LinkedIn, manually, import XLS/CSV)", "Setting up contact profiles (16 fields)", "Advanced Search (Boolean + Filter)", "Contact Touchpoints (Contact Stages)"], "item_ids": ["session2-g2-i1", "session2-g2-i2", "session2-g2-i3", "session2-g2-i4"]}, {"title": "Jobs", "items": ["Adding jobs manually", "Job description - generating job description using AI", "Assign candidates to hiring stages", "AI candidate matching", "Moving candidates across hiring stages (KanBan)", "Submitting candidates to clients (Email, Link, ESR)"], "item_ids": ["session2-g3-i1", "session2-g3-i2", "session2-g3-i3", "session2-g3-i4", "session2-g3-i5", "session2-g3-i6"]}]}, {"id": "session3", "label": "Session 3", "title": "Third Training Session (based on requirements)", "subtitle": "Advanced modules to cover only when needed.", "groups": [{"title": "Deals", "items": ["Creation of deals & creation of deals from jobs", "Managing Deals", "Weighted deal amount calculation"], "item_ids": ["session3-g1-i1", "session3-g1-i2", "session3-g1-i3"]}, {"title": "Reports", "items": ["Detailed Reports"], "item_ids": ["session3-g2-i1"]}]}, {"id": "session4", "label": "Session 4", "title": "Fourth Training Session (based on requirements)", "subtitle": "Optional job posting rollout coverage.", "groups": [{"title": "Job Posting", "items": ["Integration with Job boards & career sites"], "item_ids": ["session4-g1-i1"]}]}, {"id": "setup", "label": "Account Setup", "title": "Account Setup Plan (Tentative)", "subtitle": "Condensed into one page, using the section grouping from your sheet.", "groups": [{"title": "Recruitment", "items": ["Hiring Pipeline — Setting up Recruitment Process Master & one custom Hiring Pipeline", "Candidate Fields / View of Profiles — Setting of the 16 candidate fields", "Chrome Extension Field Setup — Setting up the custom and additional fields to be added to the extension", "Profile Update Form Settings — Setting up a standard profile update form"], "item_ids": ["setup-g1-i1", "setup-g1-i2", "setup-g1-i3", "setup-g1-i4"]}, {"title": "General", "items": ["Setting-Up Email Templates — Setting up email templates", "Call Type Customization — Global customization of call types", "Note Type Customization — Global customization of note types", "Meeting Type Customization — Global customization of meeting types", "Setting-Up Email Triggers — Setting-Up Email Triggers for hiring stages", "Account Level Setup — Setting of Roles & Permissions (access control)"], "item_ids": ["setup-g2-i1", "setup-g2-i2", "setup-g2-i3", "setup-g2-i4", "setup-g2-i5", "setup-g2-i6"]}, {"title": "Sales", "items": ["Contact Stage Customization — Global customization of contact touch points (contact stages)", "Contact Fields — Setting up and arranging the contact fields", "Company Fields — Setting up and arranging the company fields", "Deals Pipeline — Setting up deals pipeline", "Deal Fields — Setting up and arranging the deal fields", "Sequences — Setting up email & task sequences"], "item_ids": ["setup-g3-i1", "setup-g3-i2", "setup-g3-i3", "setup-g3-i4", "setup-g3-i5", "setup-g3-i6"]}, {"title": "Jobs", "items": ["Job Fields — Setting up job fields", "Job Statuses — Global customization of job statuses", "Fields Shared with Clients — Global customization of fields shared with clients", "Job Application Form — Global customization of job application form"], "item_ids": ["setup-g4-i1", "setup-g4-i2", "setup-g4-i3", "setup-g4-i4"]}, {"title": "Reporting", "items": ["Reporting — Various reporting capabilities"], "item_ids": ["setup-g5-i1"]}]}];
+const STORAGE_KEY = 'recruit-onboarding-v2-state';
+const params = new URLSearchParams(window.location.search);
+const exportChecked = params.get('export') === 'checked';
+let state = {};
+try { state = exportChecked ? {} : JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { state = {}; }
+
+function getItemChecked(id) {
+  return exportChecked ? true : !!state[id];
+}
+function setItemChecked(id, value) {
+  state[id] = value;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function sessionStats(sessionId) {
+  const session = sessions.find(s => s.id === sessionId);
+  let total = 0, done = 0;
+  const groups = session.groups.map(group => {
+    const ids = group.item_ids || [];
+    const gTotal = ids.length;
+    const gDone = ids.filter(id => getItemChecked(id)).length;
+    total += gTotal;
+    done += gDone;
+    return { title: group.title, done: gDone, total: gTotal, percent: gTotal ? Math.round(gDone * 100 / gTotal) : 0 };
+  });
+  return { total, done, percent: total ? Math.round(done * 100 / total) : 0, groups };
+}
+
+const slides = [];
+slides.push({ type:'cover', id:'cover' });
+sessions.forEach(s => { slides.push({ type:'session', id:s.id }); slides.push({ type:'tracker', id:s.id + '-tracker', sessionId:s.id }); });
+
+const shell = document.getElementById('slideShell');
+
+function cardHTML(group, compact=false) {
+  return `
+    <section class="card ${compact ? 'compact' : ''}">
+      <div class="card-header">
+        <h3>${group.title}</h3>
+        <span class="count">${group.items.length} item${group.items.length === 1 ? '' : 's'}</span>
+      </div>
+      <div class="task-list">
+        ${group.items.map((item, idx) => {
+          const id = group.item_ids[idx];
+          return `<label class="task-row" for="${id}"><span class="task-text">${item}</span><input type="checkbox" id="${id}" data-item-id="${id}" ${getItemChecked(id) ? 'checked' : ''}></label>`;
+        }).join('')}
+      </div>
+    </section>`;
+}
+
+function renderCover(page, total) {
+  return `
+  <section class="slide active" data-slide-index="1">
+    <div class="slide-inner">
+      <div class="topbar">
+        <div class="title-block">
+          <div class="eyebrow gold">Recruit onboarding deck · updated</div>
+          <h1 class="hero-title">Recruit CRM<br>Onboarding</h1>
+          <p class="slide-subtitle">Condensed deck with only the requested sessions, grouped checklists, saved checkbox history, and tracker pages after each section.</p>
+        </div>
+        <div class="page-chip">01 / ${total.toString().padStart(2,'0')}</div>
+      </div>
+      <div class="content">
+        <div class="hero">
+          <div class="hero-copy">
+            <div>
+              <div class="eyebrow">What changed</div>
+              <p>This version removes the premium blue/white SaaS look, trims the deck down, keeps Session 1 through Session 4 in a much tighter format, and adds an account setup plan at the end.</p>
+              <div class="hero-tags">
+                <span>Persistent checkboxes</span>
+                <span>Session-by-session tracker</span>
+                <span>Condensed agenda layout</span>
+                <span>Printable PDF snapshot</span>
+              </div>
+            </div>
+            <div class="action-bar">
+              <p>Tip: open the HTML in Chrome or Edge for the best checkbox persistence experience.</p>
+              <div class="button-row">
+                <button class="session-action" data-reset-all="1">Reset all</button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div>
+              <div class="eyebrow">Deck structure</div>
+              <div class="setup-hero">Every session now has one agenda page and one tracker page so completion is easy to review during onboarding.</div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><strong>4</strong><span>training sessions</span></div>
+              <div class="stat"><strong>1</strong><span>account setup page</span></div>
+              <div class="stat"><strong>5</strong><span>tracker pages</span></div>
+              <div class="stat"><strong>${sessions.reduce((sum,s) => sum + s.groups.reduce((a,g)=>a+g.items.length,0), 0)}</strong><span>total checklist items</span></div>
+            </div>
+            <div class="note-panel"><strong>Save behavior:</strong> every checkbox click is stored automatically in local storage, so reopening the HTML will keep the last state on the same device/browser.</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-note">Neutral recruit styling · no premium SaaS template</div><div class="brand">Recruit CRM onboarding</div></div>
+    </div>
+  </section>`;
+}
+
+function renderSession(session, page, total) {
+  let gridClass = 'single';
+  if (session.id === 'session1') gridClass = 'two-col';
+  else if (session.id === 'session2') gridClass = 'three-col';
+  else if (session.id === 'setup') gridClass = 'setup';
+  const cards = session.id === 'session1'
+    ? `<div style="display:grid;gap:16px">${cardHTML(session.groups[0])}${cardHTML(session.groups[1])}</div>${cardHTML(session.groups[2])}`
+    : session.groups.map((g) => cardHTML(g, session.id === 'setup')).join('');
+  return `
+  <section class="slide" data-slide-index="${page}">
+    <div class="slide-inner">
+      <div class="topbar">
+        <div class="title-block">
+          <div class="eyebrow">${session.label}</div>
+          <h2 class="slide-title">${session.title}</h2>
+          <p class="slide-subtitle">${session.subtitle}</p>
+        </div>
+        <div class="page-chip">${String(page).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div>
+      </div>
+      <div class="content">
+        <div class="agenda-grid ${gridClass}">${cards}</div>
+        <div class="action-bar">
+          <p>Checklist state saves automatically for <strong>${session.label}</strong>.</p>
+          <div class="button-row">
+            <button class="session-action" data-complete-session="${session.id}">Mark all complete</button>
+            <button class="session-action alt" data-reset-session="${session.id}">Clear session</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-note">Grouped exactly around your screenshot sections</div><div class="brand">${session.id === 'setup' ? 'Account setup plan' : session.label}</div></div>
+    </div>
+  </section>`;
+}
+
+function renderTracker(session, page, total) {
+  const stats = sessionStats(session.id);
+  return `
+  <section class="slide" data-slide-index="${page}">
+    <div class="slide-inner">
+      <div class="topbar">
+        <div class="title-block">
+          <div class="eyebrow gold">Tracker</div>
+          <h2 class="slide-title">${session.label} Completion Tracker</h2>
+          <p class="slide-subtitle">Auto-calculated from the checklist boxes on the previous page.</p>
+        </div>
+        <div class="page-chip">${String(page).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div>
+      </div>
+      <div class="content tracker-layout" data-tracker-for="${session.id}">
+        <section class="tracker-card">
+          <div>
+            <div class="eyebrow">Overall progress</div>
+            <div class="tracker-ring" style="--pct:${stats.percent}">
+              <div><strong>${stats.percent}%</strong><span>completed</span></div>
+            </div>
+          </div>
+          <div class="tracker-stats">
+            <div class="summary-card"><strong>${stats.done}</strong><span>completed items</span></div>
+            <div class="summary-card"><strong>${stats.total - stats.done}</strong><span>remaining items</span></div>
+            <div class="summary-card"><strong>${stats.total}</strong><span>total items</span></div>
+            <div class="summary-card"><strong>${stats.groups.length}</strong><span>sections tracked</span></div>
+          </div>
+          <div class="print-note">PDF export reflects the state used during export. Interactive saving remains in the HTML version.</div>
+        </section>
+        <section class="tracker-breakdown">
+          ${stats.groups.map(g => `
+            <div class="breakdown-item" data-breakdown-group="${g.title}">
+              <div class="breakdown-top">
+                <h4>${g.title}</h4>
+                <span class="percent-pill">${g.percent}%</span>
+              </div>
+              <div class="progress"><span style="width:${g.percent}%"></span></div>
+              <div class="breakdown-meta"><span>${g.done} complete</span><span>${g.total} total</span></div>
+            </div>
+          `).join('')}
+        </section>
+      </div>
+      <div class="footer"><div class="footer-note">Tracker page placed immediately after the session agenda</div><div class="brand">${session.label}</div></div>
+    </div>
+  </section>`;
+}
+
+function renderAll() {
+  const total = slides.length;
+  let html = renderCover(1, total);
+  let page = 2;
+  sessions.forEach(session => {
+    html += renderSession(session, page++, total);
+    html += renderTracker(session, page++, total);
+  });
+  shell.innerHTML = html;
+}
+
+renderAll();
+
+const slideEls = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+function updateNav() {
+  slideEls.forEach((el, idx) => el.classList.toggle('active', idx === current));
+  document.getElementById('navCounter').textContent = `${current+1} / ${slideEls.length}`;
+  document.getElementById('topProgress').style.width = `${((current+1)/slideEls.length)*100}%`;
+}
+function next() { if (current < slideEls.length - 1) { current++; updateNav(); } }
+function prev() { if (current > 0) { current--; updateNav(); } }
+document.getElementById('nextBtn').addEventListener('click', next);
+document.getElementById('prevBtn').addEventListener('click', prev);
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
+
+function refreshTrackers() {
+  sessions.forEach(session => {
+    const stats = sessionStats(session.id);
+    const tracker = document.querySelector(`[data-tracker-for="${session.id}"]`);
+    if (!tracker) return;
+    const ring = tracker.querySelector('.tracker-ring');
+    ring.style.setProperty('--pct', stats.percent);
+    ring.querySelector('strong').textContent = stats.percent + '%';
+    const cards = tracker.querySelectorAll('.summary-card strong');
+    cards[0].textContent = stats.done;
+    cards[1].textContent = stats.total - stats.done;
+    cards[2].textContent = stats.total;
+    cards[3].textContent = stats.groups.length;
+    const breakdowns = tracker.querySelectorAll('.breakdown-item');
+    breakdowns.forEach((item, idx) => {
+      const g = stats.groups[idx];
+      item.querySelector('.percent-pill').textContent = g.percent + '%';
+      item.querySelector('.progress span').style.width = g.percent + '%';
+      const meta = item.querySelectorAll('.breakdown-meta span');
+      meta[0].textContent = `${g.done} complete`;
+      meta[1].textContent = `${g.total} total`;
+    });
+  });
+}
+
+function applySession(sessionId, value) {
+  const session = sessions.find(s => s.id === sessionId);
+  session.groups.forEach(group => group.item_ids.forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.checked = value;
+    setItemChecked(id, value);
+  }));
+  refreshTrackers();
+}
+
+document.addEventListener('change', (e) => {
+  const cb = e.target.closest('input[type="checkbox"][data-item-id]');
+  if (!cb) return;
+  setItemChecked(cb.dataset.itemId, cb.checked);
+  refreshTrackers();
+});
+
+document.addEventListener('click', (e) => {
+  const completeBtn = e.target.closest('[data-complete-session]');
+  if (completeBtn) { applySession(completeBtn.dataset.completeSession, true); return; }
+  const resetBtn = e.target.closest('[data-reset-session]');
+  if (resetBtn) { applySession(resetBtn.dataset.resetSession, false); return; }
+  const resetAll = e.target.closest('[data-reset-all]');
+  if (resetAll) {
+    sessions.forEach(s => applySession(s.id, false));
+    return;
+  }
+});
+
+refreshTrackers();
+updateNav();
+</script>
+</body>
+</html>
